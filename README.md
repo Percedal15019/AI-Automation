@@ -466,6 +466,7 @@ How it works:
 
 1. **Uploading URL to Browserless** (Data Collection):
 
+*It renders the submitted URL in a cloud browser and strips its HTML into clean Markdown.*
 
 - **On form submission**: Acts as the trigger, it asks 2 questions to the user:
 
@@ -478,7 +479,7 @@ How it works:
 
     - 'svg' = Long strings of random characters used to render inline graphics.
     
-    - 'script' = JavaScript logic and metadata.
+    - 'script' and 'href' = JavaScript logic and metadata.
   
     - 'style' = CSS styling rules.
   
