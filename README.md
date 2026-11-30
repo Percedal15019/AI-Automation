@@ -469,8 +469,8 @@ How it works:
 
 - **On form submission**: Acts as the trigger, it asks 2 questions to the user:
 
-    - 1. URL of the Website
-    - 2. What do u want to scrape ?
+    - URL of the Website
+    - What do u want to scrape ?
 
 - **HTTP Request Node**: URL is send to Browserless (a headless browser service) to fetch the webpage's raw HTML/content (and optionally take a screenshot, though the Screenshot API branch which is currently disconnected).
 
