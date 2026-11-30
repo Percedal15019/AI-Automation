@@ -1,0 +1,577 @@
+{
+  "name": "Universal Adaptive Web Scraper",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Universal Adaptive Web Scraper",
+        "formDescription": "Enter your URL here.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "URL",
+              "placeholder": "eg: https://example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What do u want to scrape ?",
+              "placeholder": "eg: Summarize this site.",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "respondWithOptions": {
+            "values": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -304,
+        -160
+      ],
+      "id": "96df0b54-9ed2-4e0e-8eff-8ca5da73ca72",
+      "name": "On form submission",
+      "webhookId": "8dc49cd4-8853-4739-be0a-3a8ac70622d1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1MIQgfE5PbxFD883CczQErfwosJFstxfBfjZujQPG-ls",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "hi"
+          ],
+          "schema": [
+            {
+              "id": "output",
+              "displayName": "output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED",
+          "handlingExtraData": "insertInNewColumn",
+          "useAppend": false
+        }
+      },
+      "id": "ed867efd-061c-431b-bc6d-16e467d5af80",
+      "name": "Dynamic Google Sheet Writer",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2272,
+        -144
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MIZZeiC4RFvUjmhN",
+          "name": "My Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=User Goals for this scraping operation: \n{{ $('On form submission').item.json['What do u want to scrape ?'] }}\n\nWebpage Markdown Source:\n{{ $json.markdown }}\n",
+        "options": {
+          "systemMessage": "You are an expert data engineer and spreadsheet architect. You are analyzing clean webpage content converted from raw HTML into markdown format. \n\nYour objective is to review the structured text layouts, identify the repeating data patterns (e.g., individual products, listing items, article blocks), and formulate the most effective column headers for a database sheet based on the user's explicit goals.\n\nCRITICAL LAYOUT EXTRACTION RULES:\n1. Rely strictly on the user's specific extraction instructions to choose column headers.\n2. Use clean, universal Title Case strings for column keys (e.g. \"Product Price\", \"Seller Name\", \"Stock Status\").\n3. Ensure headers generalize across multiple items and if require increase the number of titles as well (do not create item-specific column names).\n4. Your output MUST strictly be a valid, raw JSON array of strings containing only the headers. \n5. Absolutely do NOT include markdown syntax wrapping like ```json, notes, or descriptions. \n\nExample Output:\n[\"Item Model\", \"Price\", \"Brand\", \"Rating Rating\", \"Availability\"] \n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        512,
+        -256
+      ],
+      "id": "18ac685a-3466-4f24-913e-b6f504dd5b0a",
+      "name": "Spreadsheet Architect"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1472,
+        -144
+      ],
+      "id": "6b3f9c36-2723-410c-803c-58b4886c486c",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Dynamic target columns to fill:\n{{ $('Spreadsheet Architect').item.json.output }}\n\nWebpage Markdown Source to map from:\n{{ $json.item_chunk }}\n",
+        "options": {
+          "systemMessage": "You are a precision web-parsing engine. Your absolute purpose is to extract repetitive item records from a webpage's markdown text and match them cleanly against a dynamically generated schema.\n\nCRITICAL PARSING RULES:\n1. Identify repeating listing cards or data blocks in the text. Turn every unique item into a separate object inside a main list array.\n2. The key properties inside your objects MUST perfectly match the column headers provided by the Architect.\n3. If information is missing for an item block, explicitly write its value as null. Do not guess data points.\n4. Your output MUST strictly be a raw, minified JSON array of objects. Do NOT wrapper your response inside markdown syntax symbols (like ```json) or explanation strings. Start your response directly with [ and end with ].\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1744,
+        -272
+      ],
+      "id": "2124bae4-188f-48fa-bfd4-a1d6df2d8d71",
+      "name": "Web-Parsing Engine"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Grab the raw text string containing the JSON list from your Basic LLM Chain\nlet rawChunks = $input.first().json.text;\n\n// 2. Safely clean out any accidental markdown code fence tags the AI might have added\nif (typeof rawChunks === 'string') {\n    rawChunks = rawChunks.replace(/```json/g, '').replace(/```/g, '').trim();\n    rawChunks = JSON.parse(rawChunks);\n}\n\n// 3. Transform the array strings into separate object keys so the Loop node can read them one by one\nreturn rawChunks.map(chunkText => {\n    return { json: { item_chunk: chunkText } };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1264,
+        -144
+      ],
+      "id": "2f8dc1bc-115d-46d7-8564-a8a149dbfda4",
+      "name": "Code Formatter"
+    },
+    {
+      "parameters": {
+        "jsCode": "// This perfectly targets your HTTP Request node's output data\nconst html = $input.first().json.data;\n\nif (!html) return [{ json: { markdown: \"Error: No HTML data received.\" } }];\n\nlet cleanHtml = html\n  // 1. Instantly destroy massive Base64 embedded strings and SVGs\n  .replace(/data:image\\/[^;]+;base64,[^\"\\']+/gi, '')\n  .replace(/<svg[\\s\\S]*?<\\/svg>/gi, '')\n  // 2. Remove structural code clutter\n  .replace(/<script[\\s\\S]*?<\\/script>/gi, '')\n  .replace(/<style[\\s\\S]*?<\\/style>/gi, '')\n  .replace(/<head[\\s\\S]*?<\\/head>/gi, '')\n  .replace(/<footer[\\s\\S]*?<\\/footer>/gi, '')\n  .replace(/<nav[\\s\\S]*?<\\/nav>/gi, '');\n\n// Convert remaining structured elements into ultra-lean markdown blocks\nlet markdown = cleanHtml\n  .replace(/<h1[\\s\\S]*?>([\\s\\S]*?)<\\/h1>/gi, '\\n# $1\\n')\n  .replace(/<h2[\\s\\S]*?>([\\s\\S]*?)<\\/h2>/gi, '\\n## $1\\n')\n  .replace(/<h3[\\s\\S]*?>([\\s\\S]*?)<\\/h3>/gi, '\\n### $1\\n')\n  .replace(/<strong[\\s\\S]*?>([\\s\\S]*?)<\\/strong>/gi, '**$1**')\n  .replace(/<b[\\s\\S]*?>([\\s\\S]*?)<\\/b>/gi, '**$1**')\n  .replace(/<p[\\s\\S]*?>([\\s\\S]*?)<\\/p>/gi, '\\n$1\\n')\n  .replace(/<li[\\s\\S]*?>([\\s\\S]*?)<\\/li>/gi, '\\n* $1')\n  .replace(/<[^>]+>/g, '') // Strip remaining layout tags\n  .replace(/\\n\\s*\\n+/g, '\\n\\n') // Flatten excessive white spacing lines\n  .trim();\n\nreturn [{ json: { markdown: markdown } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        144,
+        -256
+      ],
+      "id": "9014c6f8-f27a-4810-be01-791237573e2f",
+      "name": "Data Stripping"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Webpage Markdown Source to split:\n{{ $('Data Stripping').item.json.markdown }}\n\nUser Goals for this scraping operation: \n{{ $('On form submission').item.json['What do u want to scrape ?'] }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are a text isolation engine. Your job is to look at a webpage's markdown text and break it down into clean, individual product blocks or item listing sections.   Isolate each product's raw text chunk. Do not extract details or change any words. Output a clean, valid JSON array of strings, where each string contains the raw text block of exactly one product. Also fully understand what is the users goal for the given scraping operation so that the data is precise and on-point. Do give the deside output only.\n\nExample Output: [   \"### Item A\\nPrice: $20\\nIn Stock\",   \"### Item B\\nPrice: $40\\nOut of Stock\" ]"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        864,
+        -256
+      ],
+      "id": "aff7c9e4-e612-4297-8b40-355e56d2e23c",
+      "name": "Data Splitter"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Grab the raw output coming from your extraction engine node\nlet rawOutput = $input.first().json.output;\n\n// 2. Clear out any stray markdown formatting tags the AI might have left over\nif (typeof rawOutput === 'string') {\n    rawOutput = rawOutput.replace(/```json/g, '').replace(/```/g, '').trim();\n    rawOutput = JSON.parse(rawOutput);\n}\n\n// 3. Flatten the array so n8n treats the key-value attributes as clean columns\nconst targetArray = Array.isArray(rawOutput) ? rawOutput : [rawOutput];\n\nreturn targetArray.map(row => {\n    return { json: row };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2048,
+        -272
+      ],
+      "id": "c5da8dab-4d93-401c-a5c8-63dcc1eb36d7",
+      "name": "Unpack Row Data"
+    },
+    {
+      "parameters": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        432,
+        -80
+      ],
+      "id": "973594cd-7f21-42c2-b17d-deb5ee4749bd",
+      "name": "OpenRouter Model 1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "n0kwYlLak3ETuBBx",
+          "name": "OpenRouter account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        800,
+        -80
+      ],
+      "id": "2d4e8afc-e0af-496b-a577-404c976a8676",
+      "name": "OpenRouter Model 2",
+      "credentials": {
+        "openRouterApi": {
+          "id": "n0kwYlLak3ETuBBx",
+          "name": "OpenRouter account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        -112
+      ],
+      "id": "42439f13-8fbc-441b-addf-ad7b4d978c0c",
+      "name": "OpenRouter Model 3",
+      "credentials": {
+        "openRouterApi": {
+          "id": "n0kwYlLak3ETuBBx",
+          "name": "OpenRouter account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://production-sfo.browserless.io/content",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.URL }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -80,
+        -256
+      ],
+      "id": "ec1da5ce-1a88-485b-9e4c-bbb30a59b60a",
+      "name": "Content API",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "KjhkWQ58lzYZshU0",
+          "name": "Browserless Account"
+        },
+        "httpQueryAuth": {
+          "id": "s2okZlkxxGFA0e9K",
+          "name": "Browserless Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://production-sfo.browserless.io/screenshot",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Cache-Control",
+              "value": "no-cache"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.URL }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "screenshot.png"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -80,
+        -64
+      ],
+      "id": "75d8e9f7-3e96-4c0e-9012-123e8cd9b4c8",
+      "name": "Screenshot API",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "s2okZlkxxGFA0e9K",
+          "name": "Browserless Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# 1. **Uploading URL to Browserless**\n",
+        "height": 496,
+        "width": 672,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -368
+      ],
+      "id": "f5652fe7-a012-4883-9055-ba9aa751aaa4",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# 2. **Constructing the Architecture for Google Sheets**\n",
+        "height": 416,
+        "width": 832,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        336,
+        -336
+      ],
+      "id": "436ea5af-dcd0-41c9-8c68-152357895521",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "# 3. **Loop the Chunks and Fill the Row and Column data**\n",
+        "height": 464,
+        "width": 1264,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1216,
+        -368
+      ],
+      "id": "5e5edb59-8bef-4314-b05f-f61c778e87a3",
+      "name": "Sticky Note2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Content API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spreadsheet Architect": {
+      "main": [
+        [
+          {
+            "node": "Data Splitter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Web-Parsing Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dynamic Google Sheet Writer": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Web-Parsing Engine": {
+      "main": [
+        [
+          {
+            "node": "Unpack Row Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Formatter": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Stripping": {
+      "main": [
+        [
+          {
+            "node": "Spreadsheet Architect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Splitter": {
+      "main": [
+        [
+          {
+            "node": "Code Formatter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unpack Row Data": {
+      "main": [
+        [
+          {
+            "node": "Dynamic Google Sheet Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Model 1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Spreadsheet Architect",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Model 2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Data Splitter",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Model 3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Web-Parsing Engine",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content API": {
+      "main": [
+        [
+          {
+            "node": "Data Stripping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "54b12ad2-3bc5-48c8-b790-833cdaa1f6a4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dca6f58ddc2bc042b2a0b87df68cc95840e7acfd95b687d59e2ddc6d1e244ed1"
+  },
+  "nodeGroups": [],
+  "id": "wySiXPpmPqG4d94w",
+  "tags": []
+}
