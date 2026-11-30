@@ -455,7 +455,7 @@ Traditionally, scrapers are fragile. The second a website tweaks its layout, the
 <table>
   <tr>
     <td>
-      <img src="https://github.com/Percedal15019/AI-Automation/blob/main/images/Universal%20Adaptive%20Web%20Scraper.png" width="1500">
+      <img src="https://github.com/Percedal15019/AI-Automation/blob/main/images/Universal%20Adaptive%20Web%20Scraper.png" width="2000">
     </td>
   </tr>
 </table>
