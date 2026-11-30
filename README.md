@@ -504,7 +504,7 @@ Ultimately, it compresses a massive, messy webpage into lightweight, structured 
 
 3. **Loop the Chunks and Fill the Row and Column Data** (Extraction & Storage):
 
-*It iterates through each isolated text chunk one by one, uses AI to extract its details into your custom column headers, and writes the structured rows directly into Google Sheets.*
+*It iterates through each isolated text chunk one by one, uses AI to extract its details into your custom column headers and writes the structured rows directly into Google Sheets.*
 
 - **Code Formatter**: Prepares and formats the split chunks and schema instructions so they are ready for iteration.
 
