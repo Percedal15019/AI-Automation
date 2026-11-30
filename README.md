@@ -14,7 +14,7 @@ As by using this, you dont have to waste much of your time in deployment as it c
 
 <br>
 
-# <img src="https://pnglogo.sgp1.digitaloceanspaces.com/simple-icons/n8n-dark.svg" width="150">
+# <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/n8n.svg" width="150">
 
 **n8n** is an open-source, low-code workflow automation tool that helps users connect applications and services to automate repetitive tasks. It uses a visual, node-based interface for building workflows, but also allows for custom code, making it flexible for both non-technical and technical users.
 
