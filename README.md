@@ -455,7 +455,7 @@ Traditionally, scrapers are fragile. The second a website tweaks its layout, the
 <table>
   <tr>
     <td>
-      <img src="https://github.com/Percedal15019/AI-Automation/blob/main/images/Universal%20Adaptive%20Web%20Scraper.png" width="1000">
+      <img src="https://github.com/Percedal15019/AI-Automation/blob/main/images/Universal%20Adaptive%20Web%20Scraper.png" width="1500">
     </td>
   </tr>
 </table>
@@ -473,7 +473,7 @@ How it works:
     - URL of the Website
     - What do u want to scrape ?
 
-- **HTTP Request Node**: URL is send to Browserless (a headless browser service) to fetch the webpage's raw HTML/content (and optionally take a screenshot, though the Screenshot API branch which is currently disconnected).
+- **HTTP Request Node**: URL is send to [Browserless](https://www.browserless.io/) (a headless browser service) to fetch the webpage's raw HTML/content (and optionally take a screenshot, though the Screenshot API branch which is currently disconnected).
 
 - **Data Stripping**: Raw webpages are full of invisible code that eats up thousands of AI tokens without adding useful data. This section strips out:  
 
@@ -528,9 +528,9 @@ This automation is designed to turn any messy, unstructured website into a clean
 <br>
 
 > [!NOTE]
-> 1.
-> 2.
-> 3.
+> 1. 
+> 2. To enable the Google Sheet API, it would have to enable it from the [Google Cloud](https://cloud.google.com), search for google sheets and enable it from there.
+> 3. Remember to save your Accounts Client Id and Clint Secret to a safe place.
 
 <br>
 
