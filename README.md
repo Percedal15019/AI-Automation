@@ -523,7 +523,7 @@ Ultimately, it compresses a massive, messy webpage into lightweight, structured 
 
 <br>
 
-This automation is designed to turn any messy, unstructured website into a clean, ready-to-use Google Sheet in seconds. Simply by entering a URL and describing what you want in plain English.
+This architecture is designed to turn any messy, unstructured website into a clean, ready-to-use Google Sheet in seconds. Simply by entering a URL and describing what you want in plain English.
 
 <br>
 
