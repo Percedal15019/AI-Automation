@@ -53,7 +53,7 @@ Now i am going to show some of my workflows to you which i am working on.
 | ৹ [RAG Agent](#-rag-agent) | 
 | ৹ [Audio Transcription & ChatBot](#-audio-transcription--chatbot) |
 | ৹ [Hierarchical Multi-Agent System](#-hierarchical-multi-agent-system) |
-| ৹ [Universal Adaptive Web Scraper](#-universal-adaptive-web-scraper) | 
+| ৹ [Adaptive Web Scraper](#-adaptive-web-scraper) | 
 
 <br>
 
@@ -443,7 +443,7 @@ This architecture is designed for enterprise-grade personal assistance. Instead 
 
 <br>
 
-<h2>→ Universal Adaptive Web Scraper</h2>
+<h2>→ Adaptive Web Scraper</h2>
 
 It is an AI-driven automation pattern designed to extract structured data from any website without any need of custom code, hardcoded CSS selectors or pre-built spreadsheet templates.
 
@@ -519,7 +519,7 @@ Ultimately, it compresses a massive, messy webpage into lightweight, structured 
 
 <br>
 
-> Download Link ⇉ [Universal Adaptive Web Scraper](https://github.com/Percedal15019/AI-Automation/blob/main/workflow/Universal%20Adaptive%20Web%20Scraper.json)  
+> Download Link ⇉ [Adaptive Web Scraper](https://github.com/Percedal15019/AI-Automation/blob/main/workflow/Universal%20Adaptive%20Web%20Scraper.json)  
 
 <br>
 
