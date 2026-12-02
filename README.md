@@ -528,9 +528,12 @@ This architecture is designed to turn any messy, unstructured website into a cle
 <br>
 
 > [!NOTE]
-> 1. 
-> 2. To enable the Google Sheet API, it would have to enable it from the [Google Cloud](https://cloud.google.com), search for google sheets and enable it from there.
-> 3. Remember to save your Accounts Client Id and Clint Secret to a safe place.
+> 1. Why Browserless - It is a cloud-based headless browser endpoint that opens a webpage in a real Chrome instance, executes all its JavaScript, and returns the final, fully rendered HTML.
+> 2. Other alternatives are [Firecrawl](https://www.firecrawl.dev/scrape) and [Jina Reader](https://jina.ai/reader/) as they are simpler because they automatically convert the rendered page directly into clean Markdown (eliminating the data stripping node).
+> 3. This workflows strips all hyperlinks, URLs and images/png/photos from the website, so if you need the photos or links you have to tweak it as per.
+> 4. From my observations and testing, the workflow is around 70-75% accurate so its advisable to use a more powerful AI model which suits your task (I have used 'nvidia/nemotron-3.5-lightning:free' by openrouter).  
+> 5. To enable the Google Sheet API, it would have to enable it from the [Google Cloud](https://cloud.google.com), search for google sheets and enable it from there.
+> 6. Remember to save your Accounts Client Id and Clint Secret to a safe place.
 
 <br>
 
