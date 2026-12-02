@@ -446,6 +446,7 @@ This architecture is designed for enterprise-grade personal assistance. Instead 
 
 ---
 
+<br>
 
 <h2>→ Adaptive Web Scraper</h2>
 
