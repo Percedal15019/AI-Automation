@@ -356,6 +356,7 @@ Summary of Technologies Used
 > 6. Also, its recommended to use [Postgres Chat Memory](https://www.postgresql.org/) as it is more reliable for future proofing.
 
 <br>
+---
 
 <h2>→ Hierarchical Multi-Agent System</h2>
 
@@ -442,6 +443,8 @@ This architecture is designed for enterprise-grade personal assistance. Instead 
 > 4. Also, its recommended to use [Postgres Chat Memory](https://www.postgresql.org/) as it is more reliable for future proofing.
 
 <br>
+---
+
 
 <h2>→ Adaptive Web Scraper</h2>
 
