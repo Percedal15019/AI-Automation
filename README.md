@@ -57,6 +57,8 @@ Now i am going to show some of my workflows to you which i am working on.
 
 <br>
 
+---
+
 <h2>→ AI ChatBot</h2>
 
 An **AI chatbot** is a software program that uses artificial intelligence, specifically natural language processing (NLP) and machine learning (ML), to simulate human conversation and respond to user inquiries in real time.
@@ -76,6 +78,8 @@ It creates a small chat icon in the right bottom corner of your front page.
 > Download Link ⇉ [AI ChatBot](https://github.com/Percedal15019/AI-Automation/blob/main/workflow/Chatbot.json)   
 
 <br>
+
+---
 
 <h2>→ MCP Server</h2>
 
@@ -101,6 +105,8 @@ In the above workflow, i have actually used a [Firecrawl](https://www.firecrawl.
 > Download Link ⇉ [MCP Server](https://github.com/Percedal15019/AI-Automation/blob/main/workflow/MCP-Server.json)   
 
 <br>
+
+---
 
 <h2>→ Web Search</h2>
 
@@ -134,6 +140,8 @@ It is basic and simple without any requirements of http request node which makes
 
 <br>
 
+---
+
 <h2>→ SupaBase & Postgres</h2>
 
 [**Supabase**](https://supabase.com/) is an open-source backend-as-a-service (BaaS) platform built around a core [PostgreSQL database](https://www.postgresql.org/). Supabase is a platform that provides a managed PostgreSQL database along with additional features needed to build a modern application backend quickly, functioning as an alternative to services like Google's Firebase. On top of that database, Supabase bundles additional backend capabilities like authentication, instant APIs, realtime subscriptions, edge/serverless functions, and file storage.
@@ -158,6 +166,8 @@ The plus point of this is that all the data is stored in a cloud and can be acce
 > Download Link ⇉ [SupaBase & Postgres](https://github.com/Percedal15019/AI-Automation/blob/main/workflow/Supabase%20%26%20Postgres.json)
 
 <br>
+
+---
 
 <h2>→ RAG Agent</h2>
 
@@ -252,6 +262,8 @@ And finally it looks like this at the end:
 > 6. Also I will recommend using <a href="https://openrouter.ai">**OpenRouter**</a> as with only one API Key you can access many different free AI models easily and no need to sign in for different AI models.
 
 <br>
+
+---
 
 <h2>→ Audio Transcription & ChatBot</h2>
 
@@ -356,6 +368,7 @@ Summary of Technologies Used
 > 6. Also, its recommended to use [Postgres Chat Memory](https://www.postgresql.org/) as it is more reliable for future proofing.
 
 <br>
+
 ---
 
 <h2>→ Hierarchical Multi-Agent System</h2>
@@ -445,8 +458,6 @@ This architecture is designed for enterprise-grade personal assistance. Instead 
 <br>
 
 ---
-
-<br>
 
 <h2>→ Adaptive Web Scraper</h2>
 
