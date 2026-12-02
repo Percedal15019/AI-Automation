@@ -447,7 +447,7 @@ This architecture is designed for enterprise-grade personal assistance. Instead 
 
 It is an AI-driven automation pattern designed to extract structured data from any website without any need of custom code, hardcoded CSS selectors or pre-built spreadsheet templates.
 
-Traditionally, scrapers are fragile. The second a website tweaks its layout, they break and hallucinates. Also you have to spend time manuallly map out all the exact columns and rules for every single new site you want to target.
+Traditionally, **scrapers are fragile**. The second a website tweaks its layout, they break and hallucinates. Also you have to spend time manually map out all the exact columns and rules for every single new site you want to target.
 
 
 <br>
@@ -466,24 +466,24 @@ How it works:
 
 1. **Uploading URL to Browserless** (Data Collection):
 
-*It renders the submitted URL in a cloud browser and strips its HTML into clean Markdown.*
+*It renders the **submitted URL** in a cloud browser and strips its **HTML into clean Markdown**.*
 
 - **On form submission**: Acts as the trigger, it asks 2 questions to the user:
 
     - URL of the Website
     - What do u want to scrape ?
 
-- **HTTP Request Node**: URL is send to [Browserless](https://www.browserless.io/) (a headless browser service) to fetch the webpage's raw HTML/content (and optionally take a screenshot, though the Screenshot API branch which is currently disconnected).
+- **HTTP Request Node**: URL is send to [Browserless](https://www.browserless.io/) (a headless browser service) to fetch the webpage's raw HTML/content (and optionally take a screenshot, though the **Screenshot API** branch which is currently disconnected).
 
-- **Data Stripping**: Raw webpages are full of invisible code that eats up thousands of AI tokens without adding useful data. This section strips out:  
+- **Data Stripping**: Raw webpages are full of invisible code that eats up thousands of **AI tokens** without adding useful data. This section strips out:  
 
-    - 'svg' = Long strings of random characters used to render inline graphics.
+    - '**svg**' = Long strings of random characters used to render inline graphics.
     
-    - 'script' and 'href' = JavaScript logic and metadata.
+    - '**script**' and '**href**' = JavaScript logic and metadata.
   
-    - 'style' = CSS styling rules.
+    - '**style**' = CSS styling rules.
   
-    - 'nav' and 'footer' = • Navigation menus and bottom-of-page links that usually distract the AI from the main content.
+    - '**nav**' and '**footer**' = • Navigation menus and bottom-of-page links that usually distract the AI from the main content.
 
 *Converts it into clean Markdown syntax*. 
 Ultimately, it compresses a massive, messy webpage into lightweight, structured text that drastically reduces AI token costs and prevents your LLM agents from getting confused by raw code.
@@ -495,27 +495,27 @@ Ultimately, it compresses a massive, messy webpage into lightweight, structured 
 
 - **Spreadsheet Architect**:
   
-  - An AI Agent node that analyzes the cleaned webpage content to determine the best table schema (e.g., deciding what the column headers should be).
+  - An AI Agent node that analyzes the cleaned webpage content to determine the **best table schema** (e.g., deciding what the column headers should be).
 
 - **Data Splitter**:
 
-  - It is an intelligent, goal-aware LLM chunking node designed to prevent toekn limit errors and improve accuracy. It works by taking full webpage Markdown into a clean JSON list of individual item blocks so they can be processed one by one.
+  - It is an intelligent, goal-aware LLM chunking node designed to prevent **token limit errors** and improve **accuracy**. It works by taking full webpage Markdown into a clean **JSON** list of individual item blocks so they can be processed one by one.
 
 <br>
 
 3. **Loop the Chunks and Fill the Row and Column Data** (Extraction & Storage):
 
-*It iterates through each isolated text chunk one by one, uses AI to extract its details into your custom column headers and writes the structured rows directly into Google Sheets.*
+*It iterates through each isolated text chunk one by one, uses LLM to extract its details into your custom column headers and writes the **structured rows** directly into **Google Sheets**.*
 
 - **Code Formatter**: Prepares and formats the split chunks and schema instructions so they are ready for iteration.
 
-- **Loop Over Items**: A Split in Batches node that processes each chunk of webpage data one by one.
+- **Loop Over Items**: It Splits it into **Batches** that processes each **chunk** of webpage data one by one.
 
-- **Web-Parsing Engine**: It extracts structured data from each individual text chunk and maps it strictly to the custom column headers created earlier by the Spreadsheet Architect. 
+- **Web-Parsing Engine**: It extracts structured data from each individual text chunk and maps it strictly to the **custom column headers** created earlier by the Spreadsheet Architect. 
 
-- **Unpack Row Data**: A Code node that transforms the AI's structured output into individual items/rows that n8n can map to spreadsheet columns.
+- **Unpack Row Data**: A Code node that transforms the LLM's structured output into individual items/rows that n8n can map to spreadsheet columns.
 
-- **Dynamic Google Sheet Writer**: Appends the parsed rows into a Google Sheet, then loops back to process the next chunk until all data is extracted.
+- **Dynamic Google Sheet Writer**: Appends the parsed rows into a Google Sheet, then loops back to process the next chunk until **all data is extracted**.
 
 <br>
 
@@ -528,12 +528,12 @@ This architecture is designed to turn any messy, unstructured website into a cle
 <br>
 
 > [!NOTE]
-> 1. Why Browserless - It is a cloud-based headless browser endpoint that opens a webpage in a real Chrome instance, executes all its JavaScript, and returns the final, fully rendered HTML.
-> 2. Other alternatives are [Firecrawl](https://www.firecrawl.dev/scrape) and [Jina Reader](https://jina.ai/reader/) as they are simpler because they automatically convert the rendered page directly into clean Markdown (eliminating the data stripping node).
-> 3. This workflows strips all hyperlinks, URLs and images/png/photos from the website, so if you need the photos or links you have to tweak it as per.
-> 4. From my observations and testing, the workflow is around 70-75% accurate so its advisable to use a more powerful AI model which suits your task (I have used 'nvidia/nemotron-3.5-lightning:free' by openrouter).  
-> 5. To enable the Google Sheet API, it would have to enable it from the [Google Cloud](https://cloud.google.com), search for google sheets and enable it from there.
-> 6. Remember to save your Accounts Client Id and Clint Secret to a safe place.
+> 1. **Why Browserless** - It is a cloud-based **headless browser endpoint** that opens a webpage in a real Chrome instance, executes all its JavaScript, and returns the final, fully rendered HTML.
+> 2. Other alternatives are [Firecrawl](https://www.firecrawl.dev/scrape) and [Jina Reader](https://jina.ai/reader/) as they are simpler because they automatically convert the rendered page directly into **clean Markdown** (eliminating the data stripping node).
+> 3. This workflows strips all **hyperlinks, URLs and images/png/photos** from the website, so if you need the photos or links you have to tweak it as per.
+> 4. From my observations and testing, the workflow is around **70-75% accurate** so its advisable to use a more powerful AI model which suits your task (I have used 'nvidia/nemotron-3.5-lightning:free' by openrouter).  
+> 5. To enable the **Google Sheet API**, it would have to enable it from the [Google Cloud](https://cloud.google.com), search for google sheets and enable it from there.
+> 6. Remember to save your **Accounts Client Id** and **Clint Secret** to a safe place.
 
 <br>
 
